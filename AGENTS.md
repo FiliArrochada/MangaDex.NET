@@ -50,7 +50,15 @@ automated via Renovate (`renovate.json`).
   serialize→deserialize→serialize round-trips every constructible DTO and round-trips every enum
   member through its `[EnumMember]` value (with a coverage-floor assertion; the abstract oneOf
   wrappers and `*JsonConverter` helpers are excluded). It replaced the ~139 generated per-model
-  stub files, which asserted nothing.
+  stub files, which asserted nothing. `Contract/SpecContractTests.cs` checks the client against the
+  highest-versioned `api/openapi-<version>.yaml` offline (YamlDotNet; `Contract/OpenApiSpec.cs`
+  finds the repo root by walking up to `MangaDex.sln`): every spec operation has a Refit method and
+  the reverse; path, query and multipart parameters match by wire name (`AliasAs`, `name[]`,
+  deepObject `order` dictionaries, `CollectionFormat.Multi` arrays); every `components/schemas`
+  property maps to a model `[JsonPropertyName]` and the reverse, with a coarse JSON-type check and
+  `[EnumMember]` values against the spec's enums. Each test fails once with the full mismatch list;
+  deliberate gaps go in its commented allow-lists, and a stale allow-list entry fails too. When a
+  new spec lands, run it first: its list is the work to do.
 - `api/openapi-<version>.yaml` — the specs this client mirrors, one file per API version kept
   as history; the highest-versioned file is the current source of truth. When the API updates,
   add a new file alongside the old ones (don't overwrite).

@@ -11,7 +11,7 @@ namespace MangaDex.Api
         Task<Response> DeleteListId(Guid id);
 
         [Delete("/manga/{id}/list/{listId}")]
-        Task<Response> DeleteMangaIdListListId(Guid id, Guid listId);
+        Task<Response> DeleteMangaIdListListId(Guid id, Guid listId, int? order = null);
 
         [Post("/list/{id}/follow")]
         [Headers("Content-Type: application/json")]
@@ -31,7 +31,7 @@ namespace MangaDex.Api
         Task<CustomListResponse> PostList([Body] CustomListCreate customListCreate = null);
 
         [Post("/manga/{id}/list/{listId}")]
-        Task<Response> PostMangaIdListListId(Guid id, Guid listId);
+        Task<Response> PostMangaIdListListId(Guid id, Guid listId, int? order = null);
 
         [Put("/list/{id}")]
         [Headers("Content-Type: application/json")]
